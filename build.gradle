@@ -1,0 +1,41 @@
+apply plugin: 'java'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Selenium WebDriver — the browser automation library
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.18.1'
+
+    // JUnit 4 — the testing framework (@Test, @Before, @After, Assert)
+    testImplementation('junit:junit:4.13.2') { exclude group: 'org.hamcrest' }
+    testImplementation 'org.hamcrest:hamcrest-library:2.2'
+
+    // SLF4J — logging (suppresses "no logger found" warnings from Selenium)
+    testImplementation 'org.slf4j:slf4j-simple:2.0.12'
+}
+
+// Tell Gradle where test source lives
+sourceSets {
+    test {
+        java {
+            srcDirs = ['src/test/java', 'src/test/java/pages', 'src/test/java/tests']
+        }
+        resources {
+            srcDirs = ['src/test/resources']
+        }
+    }
+}
+
+test {
+    // Print test names and results to the console while running
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+
+    // Continue running remaining tests even if one fails
+    ignoreFailures = false
+}
