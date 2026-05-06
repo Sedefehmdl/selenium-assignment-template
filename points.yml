@@ -3,7 +3,9 @@
 # ============================================================
 
 student:
-website_under_test: "https://www.advantageonlineshopping.com"
+  name: "Ahmadli Sadaf"
+  github_username: "Sedefehmdl"
+  website_under_test: "https://www.advantageonlineshopping.com"
 
 # ----------------------------------------------------------
 # AI usage
